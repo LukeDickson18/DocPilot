@@ -1,1 +1,4 @@
 # DocPilot
+
+### Deployment
+- Render (Free)

@@ -1,1 +1,6 @@
 src/ignoreme
+__pycache__/
+*.pyc
+.git
+venv/
+.env

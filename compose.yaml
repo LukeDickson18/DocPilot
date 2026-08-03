@@ -1,16 +1,16 @@
 # Docker compose expects
 services:
-  static_html:
-    #image: python:latest
-    build:
-      context: ./static_html # '.' means current directory
-      dockerfile: static.Dockerfile
+  # static_html:
+  #   #image: python:latest
+  #   build:
+  #     context: ./static_html # '.' means current directory
+  #     dockerfile: static.Dockerfile
 
-    ports:
-      - 8000:8000
-    command: python -m http.server 8000
-    volumes: 
-      - ./static_html/src:/app
+  #   ports:
+  #     - 8000:8000
+  #   command: python -m http.server 8000
+  #   volumes: 
+  #     - ./static_html/src:/app
 
   backend:
       build:
@@ -19,22 +19,40 @@ services:
 
       ports:
         - 8080:8000
-      command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+      command: uvicorn main:app --host 0.0.0.0 --port 8000
       # volumes: 
       #   - ./backend/src:/app
-      enviroment:
+      environment:
         - PORT=8000
       env_file:
-        - .env.sample
+        - .env
       develop:
         watch:
           - action: rebuild
             path: backend/requirements.txt
           - action: rebuild
             path: backend/Dockerfile
-          - action: sync
+          - action: restart
             path: backend/src/
-            target: /app
+            # target: /app
+      depends_on:
+        - db_service
+  db_service:
+    image: postgres:17
+    ports:
+      - 5432:5432
+    volumes:
+      - dc_managed_db_data:/var/lib/postgresql/data
+    environment:
+      - POSTGRES_USER=dbuser
+      - POSTGRES_PASSWORD=db-password
+      - POSTGRES_DB=mydb
+    
+    # env_file:
+    #   - .env
+
+volumes:
+  dc_managed_db_data: 
 
 
     
