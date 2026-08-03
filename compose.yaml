@@ -19,17 +19,22 @@ services:
 
       ports:
         - 8080:8000
-      command: uvicorn main:app --host 0.0.0.0 --port 8000
-      volumes: 
-        - ./backend/src:/app
+      command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+      # volumes: 
+      #   - ./backend/src:/app
+      enviroment:
+        - PORT=8000
+      env_file:
+        - .env.sample
       develop:
         watch:
           - action: rebuild
             path: backend/requirements.txt
           - action: rebuild
             path: backend/Dockerfile
-          - action: restart
+          - action: sync
             path: backend/src/
+            target: /app
 
 
     
