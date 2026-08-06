@@ -3,7 +3,7 @@ import os
 from langchain_google_genai import ChatGoogleGenerativeAI
 
 GENAI_BASE_URL = os.environ.get("GENAI_BASE_URL") or None
-GENAI_MODEL_NAME = os.environ.get("GENAI_MODEL_NAME") or "gemini-2.5-flash"
+GENAI_MODEL_NAME = os.environ.get("GENAI_MODEL_NAME") or "gemini-3.6-flash"
 GENAI_API_KEY = os.environ.get("GENAI_API_KEY")
 if not GENAI_API_KEY:
     raise NotImplementedError("GENAI_API_KEY is not set in environment variables.")
