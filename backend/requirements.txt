@@ -4,4 +4,5 @@ requests
 sqlmodel
 psycopg[binary]
 langchain
-langchain-openai
+langchain-google-genai
+google-generativeai
