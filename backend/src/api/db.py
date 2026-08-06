@@ -6,7 +6,7 @@ DATABASE_URL = os.environ.get("DATABASE_URL")
 
 if DATABASE_URL == "":
     raise NotImplementedError("DATABASE_URL environment variable is not set.")
-
+print(DATABASE_URL)
 engine = sqlmodel.create_engine(DATABASE_URL)
 
 # Database models

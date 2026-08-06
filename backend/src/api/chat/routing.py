@@ -24,6 +24,7 @@ def chat_get_recent_messages(
 
 
 # curl -X POST -H "Content-Type: application/json" -d "{\"message\":\"Give me a summary of why it is good to go outside\"}" http://localhost:8080/api/chat/
+# curl -X POST -H "Content-Type: application/json" -d "{\"message\":\"Give me a summary of why it is good to go outside\"}" https://docpilot-7cuz.onrender.com
 
 @router.post("/", response_model=EmailMessageSchema)
 def chat_create_message(
