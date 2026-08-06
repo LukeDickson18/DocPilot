@@ -4,6 +4,8 @@ from sqlmodel import Session, select
 
 from .models import ChatMessagePayload, ChatMessage, ChatMessageListItem
 from api.db import get_session
+from api.ai.services import generate_email_message
+from api.ai.schemas import EmailMessageSchema
 
 router = APIRouter()
 
@@ -21,8 +23,9 @@ def chat_get_recent_messages(
     return results
 
 
-# curl -X POST -H "Content-Type: application/json" -d "{\"message\":\"Hello, world!\"}" http://localhost:8080/api/chat/
-@router.post("/", response_model=ChatMessage)
+# curl -X POST -H "Content-Type: application/json" -d "{\"message\":\"Give me a summary of why it is good to go outside\"}" http://localhost:8080/api/chat/
+
+@router.post("/", response_model=EmailMessageSchema)
 def chat_create_message(
     payload: ChatMessagePayload, 
     session: Session = Depends(get_session)
@@ -32,6 +35,7 @@ def chat_create_message(
     
     session.add(obj)
     session.commit()
-    session.refresh(obj) # ensures id/primary key is added to object instance
+    #session.refresh(obj) # ensures id/primary key is added to object instance
     # Ready to store in the database
-    return obj
+    response = generate_email_message(payload.message)
+    return response
