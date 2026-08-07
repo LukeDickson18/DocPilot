@@ -5,3 +5,7 @@ class EmailMessageSchema(BaseModel):
     subject: str
     contents: str
     invalid_response: bool | None = Field(default=False)
+
+
+class SupervisorMessageSchema(BaseModel):
+    content:str

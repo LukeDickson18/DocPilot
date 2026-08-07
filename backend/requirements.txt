@@ -3,6 +3,8 @@ uvicorn[standard]
 requests
 sqlmodel
 psycopg[binary]
+langgraph
+langgraph-supervisor
 langchain
 langchain-google-genai
 google-generativeai
